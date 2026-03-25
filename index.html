@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate Premium — Smart Revision for Class 6–12</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1120;
+    --navy2: #111827;
+    --gold: #F5A623;
+    --gold2: #FFCD6B;
+    --cream: #FDF6EC;
+    --red: #E84545;
+    --green: #22C55E;
+    --muted: #6B7280;
+    --border: rgba(245,166,35,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: #E9EDF5;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 68px;
+    background: rgba(11,17,32,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700; color: #fff;
+  }
+  .logo-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, #F5A623, #e07000);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: #C9D0DC; text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy);
+    border: none; padding: 9px 22px; border-radius: 8px;
+    font-weight: 600; font-size: .9rem; cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--gold2); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 92vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 60px 5vw 40px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(245,166,35,.12) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 40% at 80% 80%, rgba(232,69,69,.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245,166,35,.12); border: 1px solid rgba(245,166,35,.3);
+    color: var(--gold); padding: 7px 18px; border-radius: 999px;
+    font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeDown .6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    font-weight: 900; line-height: 1.1;
+    color: #fff;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p {
+    max-width: 560px; margin: 20px auto 0;
+    font-size: clamp(.95rem, 2vw, 1.15rem);
+    color: #9BA5B7; line-height: 1.7;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-search {
+    display: flex; margin: 36px auto 0;
+    max-width: 520px; width: 100%;
+    border-radius: 14px; overflow: hidden;
+    border: 1.5px solid rgba(245,166,35,.35);
+    background: rgba(255,255,255,.05);
+    animation: fadeUp .7s .3s ease both;
+  }
+  .hero-search input {
+    flex: 1; background: transparent; border: none; outline: none;
+    padding: 14px 20px; color: #fff; font-size: .95rem; font-family: 'DM Sans', sans-serif;
+  }
+  .hero-search input::placeholder { color: #6B7280; }
+  .hero-search button {
+    background: var(--gold); border: none; padding: 14px 26px;
+    color: var(--navy); font-weight: 700; font-size: .95rem; cursor: pointer;
+    transition: background .2s;
+  }
+  .hero-search button:hover { background: var(--gold2); }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 48px; justify-content: center;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat strong { display: block; font-size: 1.7rem; font-weight: 700; color: #fff; }
+  .stat span { font-size: .8rem; color: #6B7280; font-weight: 500; letter-spacing: .04em; }
+
+  /* ── SECTION TITLE ── */
+  .section { padding: 80px 5vw; }
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700; color: #fff; text-align: center;
+  }
+  .sec-sub { text-align: center; color: #6B7280; margin-top: 10px; font-size: .95rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .divider { width: 52px; height: 3px; background: var(--gold); border-radius: 2px; margin: 14px auto 0; }
+
+  /* ── FEATURES ── */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px; margin-top: 48px;
+  }
+  .feature-card {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px; padding: 28px 24px;
+    transition: border-color .25s, transform .2s;
+  }
+  .feature-card:hover { border-color: rgba(245,166,35,.4); transform: translateY(-4px); }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: rgba(245,166,35,.12); border: 1px solid rgba(245,166,35,.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 16px;
+  }
+  .feature-card h3 { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 8px; }
+  .feature-card p { font-size: .87rem; color: #6B7280; line-height: 1.6; }
+
+  /* ── PRICING ── */
+  .pricing-section { background: rgba(255,255,255,.02); }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; margin-top: 48px; max-width: 1000px; margin-left: auto; margin-right: auto;
+  }
+  .plan {
+    border-radius: 20px; padding: 36px 28px;
+    border: 1.5px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.035);
+    position: relative; transition: transform .2s;
+  }
+  .plan:hover { transform: translateY(-6px); }
+  .plan.popular {
+    border-color: var(--gold);
+    background: rgba(245,166,35,.06);
+  }
+  .popular-tag {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--navy);
+    font-size: .75rem; font-weight: 700; letter-spacing: .08em;
+    padding: 4px 16px; border-radius: 999px; text-transform: uppercase; white-space: nowrap;
+  }
+  .plan-name { font-size: .85rem; font-weight: 600; color: #6B7280; letter-spacing: .1em; text-transform: uppercase; }
+  .plan-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900; color: #fff; margin: 12px 0 4px; line-height: 1;
+  }
+  .plan-price sup { font-size: 1.3rem; vertical-align: super; color: var(--gold); }
+  .plan-period { font-size: .82rem; color: #6B7280; margin-bottom: 24px; }
+  .plan-features { list-style: none; margin-bottom: 28px; }
+  .plan-features li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: .87rem; color: #C9D0DC; padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+  }
+  .plan-features li:last-child { border-bottom: none; }
+  .check { color: var(--green); font-size: 1rem; }
+  .cross { color: #4B5563; font-size: 1rem; }
+  .plan-btn {
+    width: 100%; padding: 13px; border-radius: 10px;
+    font-weight: 700; font-size: .95rem; cursor: pointer;
+    border: 1.5px solid var(--gold); transition: all .2s;
+  }
+  .plan-btn.outline { background: transparent; color: var(--gold); }
+  .plan-btn.outline:hover { background: rgba(245,166,35,.1); }
+  .plan-btn.filled { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .plan-btn.filled:hover { background: var(--gold2); }
+
+  /* ── BOARDS ── */
+  .boards-row {
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 36px;
+  }
+  .board-pill {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 999px; padding: 10px 24px;
+    font-size: .9rem; font-weight: 500; color: #C9D0DC;
+    transition: border-color .2s, color .2s;
+  }
+  .board-pill:hover { border-color: var(--gold); color: var(--gold); cursor: default; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px; margin-top: 48px;
+  }
+  .testimonial {
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+    border-radius: 16px; padding: 24px 22px;
+  }
+  .stars { color: var(--gold); font-size: .9rem; margin-bottom: 12px; }
+  .testimonial p { font-size: .88rem; color: #9BA5B7; line-height: 1.65; font-style: italic; }
+  .testimonial-author { margin-top: 16px; font-size: .82rem; font-weight: 600; color: #C9D0DC; }
+  .testimonial-role { font-size: .78rem; color: #6B7280; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    display: flex; flex-wrap: wrap; gap: 24px; justify-content: center;
+    padding: 24px 5vw;
+    border-top: 1px solid rgba(255,255,255,.06);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .trust-item { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: #6B7280; }
+  .trust-item span { font-size: 1.1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px 5vw;
+    border-top: 1px solid rgba(255,255,255,.06);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 16px;
+  }
+  footer p { font-size: .82rem; color: #4B5563; }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { font-size: .82rem; color: #4B5563; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,.7); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--navy2); border: 1px solid rgba(245,166,35,.3);
+    border-radius: 20px; padding: 40px 36px; max-width: 420px; width: 90%;
+    position: relative;
+  }
+  .modal h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: #fff; margin-bottom: 6px; }
+  .modal p { font-size: .88rem; color: #6B7280; margin-bottom: 24px; }
+  .modal-close {
+    position: absolute; top: 16px; right: 18px;
+    background: none; border: none; color: #6B7280; font-size: 1.4rem; cursor: pointer;
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: .82rem; font-weight: 600; color: #9BA5B7; margin-bottom: 6px; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 11px 14px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 9px; color: #fff; font-family: 'DM Sans', sans-serif;
+    font-size: .9rem; outline: none; transition: border-color .2s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group select option { background: var(--navy2); }
+  .submit-btn {
+    width: 100%; padding: 13px;
+    background: var(--gold); border: none; border-radius: 10px;
+    color: var(--navy); font-weight: 700; font-size: 1rem; cursor: pointer;
+    margin-top: 8px; transition: background .2s;
+  }
+  .submit-btn:hover { background: var(--gold2); }
+  .secure-note { display: flex; align-items: center; gap: 6px; justify-content: center; margin-top: 14px; font-size: .78rem; color: #4B5563; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 640px) {
+    .nav-links { display: none; }
+    .hero-stats { gap: 24px; }
+    .plan-price { font-size: 2.4rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">📚</div>
+    StudyMate
+  </div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#boards">Boards</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal('starter')">Get Started →</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">✦ Premium Study Companion for Class 6–12</div>
+  <h1>Smart Revision Notes<br>for <span>Class 6–12</span></h1>
+  <p>Chapter-wise notes, 1-page summaries, MCQ tests and detailed explanations — curated by expert teachers, delivered to you.</p>
+  <div class="hero-search">
+    <input type="text" placeholder="Search topics, formulas, chapters…" />
+    <button>Search →</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><strong>1,200+</strong><span>Study Notes</span></div>
+    <div class="stat"><strong>50,000+</strong><span>Students</span></div>
+    <div class="stat"><strong>3 Boards</strong><span>CBSE / ICSE / State</span></div>
+    <div class="stat"><strong>98%</strong><span>Satisfaction</span></div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span>🔒</span> Secure Payments via Razorpay</div>
+  <div class="trust-item"><span>✅</span> Expert-verified Content</div>
+  <div class="trust-item"><span>📱</span> Access on All Devices</div>
+  <div class="trust-item"><span>🔄</span> Cancel Anytime</div>
+  <div class="trust-item"><span>🎓</span> Trusted by 50,000+ Students</div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="sec-title">Everything You Need to Score Higher</div>
+  <div class="divider"></div>
+  <p class="sec-sub">A complete academic toolkit for serious students, not a free giveaway.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📄</div>
+      <h3>Chapter-wise Notes</h3>
+      <p>Structured, concise notes for every chapter across all subjects — written by top-ranked teachers.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>1-Page Quick Summaries</h3>
+      <p>Last-minute revision made easy. One-page cheat sheets covering all key concepts per chapter.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📝</div>
+      <h3>MCQ Practice Tests</h3>
+      <p>1,000+ MCQs with instant feedback, detailed answer explanations, and performance tracking.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔢</div>
+      <h3>Formula Sheets</h3>
+      <p>Every formula for Maths, Physics, Chemistry — in printable, beautifully formatted sheets.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Progress Dashboard</h3>
+      <p>Track which chapters you've studied, your MCQ scores, and weak areas that need attention.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>Exam-Focused Prep</h3>
+      <p>Content aligned with board exam patterns — CBSE, ICSE, and State board question styles.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section pricing-section" id="pricing">
+  <div class="sec-title">Simple, Individual Pricing</div>
+  <div class="divider"></div>
+  <p class="sec-sub">Each plan is for one student only. Pay for what you need — no family sharing, no group codes.</p>
+  <div class="pricing-grid">
+
+    <!-- Basic -->
+    <div class="plan">
+      <div class="plan-name">Basic</div>
+      <div class="plan-price"><sup>₹</sup>199</div>
+      <div class="plan-period">per month · 1 student only</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Notes for 1 Class & 1 Board</li>
+        <li><span class="check">✓</span> 1-Page Summaries</li>
+        <li><span class="check">✓</span> 200 MCQ Practice Questions</li>
+        <li><span class="check">✓</span> PDF Downloads</li>
+        <li><span class="cross">✗</span> Formula Sheets</li>
+        <li><span class="cross">✗</span> Progress Dashboard</li>
+        <li><span class="cross">✗</span> Priority Support</li>
+      </ul>
+      <button class="plan-btn outline" onclick="openModal('basic')">Buy Basic →</button>
+    </div>
+
+    <!-- Pro (popular) -->
+    <div class="plan popular">
+      <div class="popular-tag">⭐ Most Popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price"><sup>₹</sup>399</div>
+      <div class="plan-period">per month · 1 student only</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Notes for All Classes (6–12)</li>
+        <li><span class="check">✓</span> All 1-Page Summaries</li>
+        <li><span class="check">✓</span> 1,000+ MCQ Practice Questions</li>
+        <li><span class="check">✓</span> PDF Downloads + Offline Access</li>
+        <li><span class="check">✓</span> Full Formula Sheets</li>
+        <li><span class="check">✓</span> Progress Dashboard</li>
+        <li><span class="cross">✗</span> Priority Support</li>
+      </ul>
+      <button class="plan-btn filled" onclick="openModal('pro')">Buy Pro →</button>
+    </div>
+
+    <!-- Annual -->
+    <div class="plan">
+      <div class="plan-name">Annual</div>
+      <div class="plan-price"><sup>₹</sup>2,999</div>
+      <div class="plan-period">per year · saves ₹1,789 · 1 student only</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Everything in Pro</li>
+        <li><span class="check">✓</span> CBSE + ICSE + State Board</li>
+        <li><span class="check">✓</span> Unlimited MCQs</li>
+        <li><span class="check">✓</span> Printable Study Packs</li>
+        <li><span class="check">✓</span> Advanced Analytics</li>
+        <li><span class="check">✓</span> Priority Email Support</li>
+        <li><span class="check">✓</span> Early Access to New Content</li>
+      </ul>
+      <button class="plan-btn outline" onclick="openModal('annual')">Buy Annual →</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- BOARDS -->
+<section class="section" id="boards">
+  <div class="sec-title">All Major Boards Covered</div>
+  <div class="divider"></div>
+  <div class="boards-row">
+    <div class="board-pill">📘 CBSE</div>
+    <div class="board-pill">📗 ICSE / ISC</div>
+    <div class="board-pill">📙 Maharashtra State Board</div>
+    <div class="board-pill">📕 Karnataka State Board</div>
+    <div class="board-pill">📒 Tamil Nadu State Board</div>
+    <div class="board-pill">📓 UP Board</div>
+    <div class="board-pill">📔 Rajasthan Board</div>
+    <div class="board-pill">📃 More Boards Coming</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials">
+  <div class="sec-title">Students Who Pay, Perform Better</div>
+  <div class="divider"></div>
+  <p class="sec-sub">Real feedback from real paying students — not cherry-picked free users.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"The Pro plan was totally worth it. The 1-page summaries before my Class 10 boards were a lifesaver. Scored 94% in Science."</p>
+      <div class="testimonial-author">Priya Sharma</div>
+      <div class="testimonial-role">Class 10 · CBSE · Mumbai</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"MCQ tests with proper explanations finally helped me understand where I was going wrong. Improved my Maths score by 18 marks."</p>
+      <div class="testimonial-author">Arjun Nair</div>
+      <div class="testimonial-role">Class 12 · ICSE · Kochi</div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★☆</div>
+      <p>"Annual plan is a steal. My parents were initially hesitant to pay but after my semester results, they're already renewing."</p>
+      <div class="testimonial-author">Sneha Reddy</div>
+      <div class="testimonial-role">Class 9 · State Board · Hyderabad</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 StudyMate. All rights reserved. Individual subscriptions only.</p>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#">Refund Policy</a>
+    <a href="#">Contact Us</a>
+  </div>
+</footer>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>Start Your Plan</h2>
+    <p id="modal-subtitle">Secure checkout — one student, one account.</p>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" placeholder="Your full name" />
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="you@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Mobile Number</label>
+      <input type="tel" placeholder="+91 XXXXX XXXXX" />
+    </div>
+    <div class="form-group">
+      <label>Your Class</label>
+      <select>
+        <option value="">Select your class</option>
+        <option>Class 6</option><option>Class 7</option><option>Class 8</option>
+        <option>Class 9</option><option>Class 10</option>
+        <option>Class 11</option><option>Class 12</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Board</label>
+      <select>
+        <option value="">Select your board</option>
+        <option>CBSE</option><option>ICSE / ISC</option><option>Maharashtra State Board</option>
+        <option>Karnataka State Board</option><option>Tamil Nadu State Board</option><option>Other</option>
+      </select>
+    </div>
+    <button class="submit-btn" id="submit-btn" onclick="handlePayment()">Proceed to Payment →</button>
+    <div class="secure-note">🔒 Secured by Razorpay · No sharing of personal data</div>
+  </div>
+</div>
+
+<script>
+  const plans = {
+    starter: { label: 'Get Started', price: '₹199/mo' },
+    basic: { label: 'Basic Plan', price: '₹199/mo' },
+    pro: { label: 'Pro Plan', price: '₹399/mo' },
+    annual: { label: 'Annual Plan', price: '₹2,999/yr' }
+  };
+
+  function openModal(plan) {
+    const p = plans[plan] || plans.pro;
+    document.getElementById('modal-subtitle').textContent =
+      `${p.label} — ${p.price} · One student only.`;
+    document.getElementById('submit-btn').textContent = `Pay ${p.price} →`;
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modal')) closeModal();
+  }
+
+  function handlePayment() {
+    const btn = document.getElementById('submit-btn');
+    btn.textContent = 'Redirecting to Razorpay…';
+    btn.disabled = true;
+    setTimeout(() => {
+      alert('⚠️ Payment gateway integration requires a live Razorpay API key.\nThis is the complete UI — connect your backend to enable real payments.');
+      btn.textContent = 'Proceed to Payment →';
+      btn.disabled = false;
+    }, 1800);
+  }
+</script>
+</body>
+</html>
